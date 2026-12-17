@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: beatleader-pass-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CHANNEL_ID
+        value: "1471721270704869406"
+      - key: BEATLEADER_PLAYER_ID
+        value: "333440"
+      - key: POLL_SECONDS
+        value: "90"
